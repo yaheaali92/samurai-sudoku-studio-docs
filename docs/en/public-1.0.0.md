@@ -70,6 +70,14 @@ In one Android Samurai comparison of 1 and 5 workers, with 10 repetitions per co
 | Android production ARM64 APK | `2608f82181a97cbaff9e6591487258d4c5ea030146f241ac137034178a7dc10c` |
 | Web release archive | `293adfd345013ec4d816147e7b9cfcefca0da55a72a707921e4c5ade90ab4bbd` |
 
+## Using the app and saving locally
+
+You can use version 1.0.0 on the web or download it for Android or Windows without an account or subscription.
+
+You need an internet connection to open the web app and load its files or to download a release. After setup, the Android and Windows versions play and solve puzzles locally.
+
+Sessions stay in the browser or on the device you used. There is no automatic sync. To move a puzzle, export it in a compatible format such as JSON and open the file on the other device. Clearing site data erases saved web sessions.
+
 ## Public documentation and source access
 
 Anyone can read this guide, try the web version or download the Windows and Android releases above. The complete source is held in a private GitHub repository. The project owner decides whether to grant access.

@@ -70,6 +70,14 @@ Bir Android Samuray karşılaştırmasında 1 ve 5 çalışan için onar tekrar 
 | Android üretim ARM64 APK | `2608f82181a97cbaff9e6591487258d4c5ea030146f241ac137034178a7dc10c` |
 | Web sürüm arşivi | `293adfd345013ec4d816147e7b9cfcefca0da55a72a707921e4c5ade90ab4bbd` |
 
+## Kullanım ve yerel kayıt
+
+1.0.0 sürümünü web’de kullanabilir veya Android ve Windows için hesap ya da abonelik olmadan indirebilirsiniz.
+
+Web uygulamasını açıp dosyalarını yüklemek veya sürümü indirmek için bağlantı gerekir. Android ve Windows sürümlerinde kurulumdan sonra oynama ve çözme işlemleri cihazda çalışır.
+
+Oturumlar kullandığınız tarayıcıda veya cihazda kalır. Otomatik eşitleme yoktur. Bulmacayı taşımak için JSON gibi uyumlu bir biçimde dışa aktarın ve dosyayı diğer cihazda açın. Site verilerini silmek web kayıtlarını siler.
+
 ## Açık belgeler ve kaynak koda erişim
 
 Herkes bu kılavuzu okuyabilir, web sürümünü deneyebilir veya yukarıdaki Windows ve Android sürümlerini indirebilir. Kaynak kodunun tamamı özel bir GitHub deposunda tutulur. Erişimi proje sahibi değerlendirir.
