@@ -69,3 +69,9 @@ In one Android Samurai comparison of 1 and 5 workers, with 10 repetitions per co
 | Windows Portable x64 ZIP | `4dad5e82da940f51cb18424935eef13443836a2458cd28eef2a0cbca6c82e56c` |
 | Android production ARM64 APK | `2608f82181a97cbaff9e6591487258d4c5ea030146f241ac137034178a7dc10c` |
 | Web release archive | `293adfd345013ec4d816147e7b9cfcefca0da55a72a707921e4c5ade90ab4bbd` |
+
+## Public documentation and source access
+
+Anyone can read this guide, try the web version or download the Windows and Android releases above. The complete source is held in a private GitHub repository. The project owner decides whether to grant access.
+
+[Request access to the source code](https://yahyaalali.com/en/contact/) · [Project presentation on the portfolio](https://yahyaalali.com/en/works/samurai-sudoku/)

@@ -69,3 +69,9 @@ Bir Android Samuray karşılaştırmasında 1 ve 5 çalışan için onar tekrar 
 | Windows taşınabilir x64 ZIP | `4dad5e82da940f51cb18424935eef13443836a2458cd28eef2a0cbca6c82e56c` |
 | Android üretim ARM64 APK | `2608f82181a97cbaff9e6591487258d4c5ea030146f241ac137034178a7dc10c` |
 | Web sürüm arşivi | `293adfd345013ec4d816147e7b9cfcefca0da55a72a707921e4c5ade90ab4bbd` |
+
+## Açık belgeler ve kaynak koda erişim
+
+Herkes bu kılavuzu okuyabilir, web sürümünü deneyebilir veya yukarıdaki Windows ve Android sürümlerini indirebilir. Kaynak kodunun tamamı özel bir GitHub deposunda tutulur. Erişimi proje sahibi değerlendirir.
+
+[Kaynak koduna erişim iste](https://yahyaalali.com/tr/contact/) · [Portföydeki proje sayfası](https://yahyaalali.com/tr/works/samurai-sudoku/)
