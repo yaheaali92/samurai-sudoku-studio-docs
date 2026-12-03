@@ -74,7 +74,7 @@ In one Android Samurai comparison of 1 and 5 workers, with 10 repetitions per co
 
 You can use version 1.0.0 on the web or download it for Android or Windows without an account or subscription.
 
-You need an internet connection to open the web app and load its files or to download a release. After setup, the Android and Windows versions play and solve puzzles locally.
+You need an internet connection to open the web app and load its files, download a release, or import a puzzle from an HTTPS link where supported. After setup, the Android and Windows versions play and solve puzzles locally.
 
 Sessions stay in the browser or on the device you used. There is no automatic sync. To move a puzzle, export it in a compatible format such as JSON and open the file on the other device. Clearing site data erases saved web sessions.
 

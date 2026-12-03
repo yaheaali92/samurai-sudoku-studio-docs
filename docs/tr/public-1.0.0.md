@@ -74,7 +74,7 @@ Bir Android Samuray karşılaştırmasında 1 ve 5 çalışan için onar tekrar 
 
 1.0.0 sürümünü web’de kullanabilir veya Android ve Windows için hesap ya da abonelik olmadan indirebilirsiniz.
 
-Web uygulamasını açıp dosyalarını yüklemek veya sürümü indirmek için bağlantı gerekir. Android ve Windows sürümlerinde kurulumdan sonra oynama ve çözme işlemleri cihazda çalışır.
+Web uygulamasını açıp dosyalarını yüklemek, sürümü indirmek veya desteklendiği yerde HTTPS bağlantısından bulmaca aktarmak için internet gerekir. Android ve Windows sürümlerinde kurulumdan sonra oynama ve çözme işlemleri cihazda çalışır.
 
 Oturumlar kullandığınız tarayıcıda veya cihazda kalır. Otomatik eşitleme yoktur. Bulmacayı taşımak için JSON gibi uyumlu bir biçimde dışa aktarın ve dosyayı diğer cihazda açın. Site verilerini silmek web kayıtlarını siler.
 
