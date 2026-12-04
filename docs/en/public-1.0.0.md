@@ -1,88 +1,121 @@
+Puzzles and algorithms
+
 # Samurai Sudoku Studio
 
 [العربية](../ar/public-1.0.0.md) · English · [Türkçe](../tr/public-1.0.0.md)
 
-Samurai Sudoku Studio is an independent app for playing, creating and solving Sudoku. Start with a quick puzzle, bring a board of your own, or replay a solver run to see which choices worked and where the search backtracked. Version **1.0.0** (build **10**) is available on all three platforms.
+One grid in Classic Sudoku, five overlapping grids in Samurai. The studio lets you play either format, create or import puzzles, and follow the search for a solution step by step.
 
-| Platform | Get the app | Requirements and release status |
-| --- | --- | --- |
-| Web | [Open in your browser](https://samurai-sudoku-studio.pages.dev/studio/) | Hosted on Cloudflare Pages Free. The Python engine runs on the device through Pyodide. |
-| Windows | [Download the portable x64 ZIP](https://drive.google.com/file/d/1WzlzjYQOFeXU4qd9bE0Rkdo1A98ljtwP/view) | Extract the complete ZIP to a writable folder and open `samurai_studio.exe`. Authenticode status is `NotSigned`. |
-| Android | [Download the signed ARM64 APK](https://drive.google.com/file/d/1JvGXecLo9f-Q-SdSTe-UMPcuSV28EmF4/view) | ARM64, API 24 minimum. Production signature v2/v3. Tested on Samsung SM-G965F with Android 10. |
+[Visit Website](https://samurai-sudoku-studio.pages.dev/studio/)
 
-![Studio home in English](https://yahyaalali.com/images/work/samurai-studio-visual/en-home.webp)
+- **Languages** — Arabic · English · Turkish
+- **Platforms** — Web · Android · Windows
+- **Version** — 1.0.0
 
-*Studio home in English*
+![English Samurai Sudoku Studio interface with play and puzzle preparation options](https://yahyaalali.com/images/work/samurai-studio-visual/en-home.webp)
 
-Screens from the published 1.0.0 Web app. The comparison screenshot records one run on a specific puzzle.
+[View the phone capture](https://yahyaalali.com/images/work/samurai-studio-visual/en-home-phone.webp)
 
-## Play, learn and create
+## Visual identity
 
-Classic Sudoku uses one 9×9 grid. Fill its empty cells with digits 1–9 without repeating a digit in any row, column or 3×3 box. Samurai uses five 9×9 grids and 369 distinct cells. The centre grid overlaps the four corner grids across four boxes. Each shared cell has one value and must satisfy both grids.
+![Overlap](../../media/overlap-annotated.svg)
 
-Use **Play Sudoku** for a quick game or a generated challenge. The interactive lesson explains the rules, and the board distinguishes player entries from givens. A completed row, column or box lights up briefly. The app flags conflicts immediately and can flag incorrect entries when the puzzle has a confirmed unique solution. Pause, undo, redo, request a hint or save the game to resume it later.
+In the Overlap mark, four ice-blue corner grids overlap a centre board. Amber highlights the shared cells that turn five Sudoku grids into one Samurai puzzle.
 
-Use **Create your own puzzle** to choose a board and Easy, Medium or Hard. The generator constructs a complete legal board and removes givens while checking that exactly one solution remains. Easy can be solved with naked singles, Medium also requires hidden singles, and Hard stalls under those two rules. The app reports the measured difficulty. A bounded run can retain a previously proven unique puzzle even when it does not reach the requested difficulty. An optional seed helps reproduce results with the same settings and generator version when the run completes within budget.
+1. **Corner boards** — Four corner grids overlap the centre grid.
+2. **Shared cells** — Each cell follows the rules of both grids.
 
-![Play board and conflict hints](https://yahyaalali.com/images/work/samurai-studio-visual/en-play.webp)
+## Inside the studio
 
-*Play board and conflict hints*
+Choose a board to play or prepare a puzzle of your own. In Samurai, the centre grid shares one box with each corner grid, and every shared cell must satisfy both grids.
 
-![New puzzle generation options](https://yahyaalali.com/images/work/samurai-studio-visual/en-create.webp)
+![The game board](https://yahyaalali.com/images/work/samurai-studio-visual/en-play.webp)
 
-*New puzzle generation options*
+### The game board
 
-## Bring your own puzzles
+Enter digits, see conflicts as you play, ask for hints and save your progress to resume later.
 
-Use **Prepare a puzzle** to enter digits, paste a board, open a ready-made example or import TXT, CSV, JSON, an image or a page from a PDF. File-picker options depend on the platform. If a full-window screenshot is not detected automatically, select the board area and read the grid again. Include all five grids for Samurai. Review the extracted digits, correct uncertain cells and apply the board after checking it. OCR can miss digits or need manual correction even when the board is detected.
+![Preparing an existing puzzle](https://yahyaalali.com/images/work/samurai-studio-visual/en-prepare.webp)
 
-Saved sessions stay on the device or in the browser’s site storage. Reopen a session from **Saved puzzles**. Export options depend on the view. Puzzle data can be shared as TXT, CSV or JSON, and the app also supports image/PDF output and recorded search data where offered. A portable Windows installation keeps its working data in the extracted folder. Clearing website data removes the browser’s local saves.
+### Preparing an existing puzzle
 
-![Ways to enter an existing puzzle](https://yahyaalali.com/images/work/samurai-studio-visual/en-prepare.webp)
+Type or paste the digits, or import a file. Check and correct digits read from an image before using the board.
 
-*Ways to enter an existing puzzle*
+![Generating a puzzle](https://yahyaalali.com/images/work/samurai-studio-visual/en-create.webp)
 
-## How the solver and performance lab work
+### Generating a puzzle
 
-| Strategy | How it searches |
-| --- | --- |
-| Row-order backtracking | Tries legal digits in the next empty cell in row order. A dead end causes the search to undo earlier choices. |
-| Fewest choices first (MRV) | Chooses an empty cell with the fewest legal digits. Bit masks track permitted values under the board constraints. |
-| MRV with single-candidate propagation | Repeatedly fills forced single-candidate cells before branching. Forced moves are recorded and can be undone when a branch fails. |
+Choose the board and difficulty, then play, solve or save the resulting puzzle. The studio reports the difficulty it reached.
 
-Native workers search independent copies of the full puzzle from different starting cells. For Samurai, starting regions can be distributed across its five grids. Shared cells still obey both grids, and the search can extend across the board. The first complete solution that passes independent validation wins. The app can stop the other workers afterward. A worker counts as participating after it executes a search node. Worker choices are bounded by the device’s reported resources and platform policy.
+### Sudoku rules in one minute
 
-**Search thread race** replays recorded assignments and backtracks. Pause, step through events or change playback speed. The display distinguishes workers requested, started and observed doing search work. A recorded winner describes that run. Windows and Android use Python threads; Web Workers run isolated Python environments and do not share the native replay clock.
+Fill the empty cells with 1 to 9. Each digit can appear only once in a row, column or 3×3 box. In Samurai, five boards overlap. Each amber cell holds one value that must fit the rules of both boards.
+
+Shared cells
+
+![Sudoku rules in one minute](../../media/samurai-grid-en.svg)
+
+Five 9×9 boards overlap across four 3×3 boxes, for 369 distinct cells.
+
+## Concurrent solving and performance analysis
+
+Several searches tackle the same puzzle from different starting cells. The studio accepts the first complete solution that passes validation and lets you review the recording. A separate check establishes whether the puzzle has only one solution.
+
+### Searches start
+
+Each attempt works on a complete copy of the board, including its shared cells.
+
+### A solution is checked
+
+The solver checks that the board is complete and follows Sudoku rules.
+
+### Moves are replayed
+
+Pick an attempt to see when it tried a digit and when it undid a choice that did not lead to a solution.
+
+![Recorded search replay](https://yahyaalali.com/images/work/samurai-studio-visual/en-race.webp)
+
+[View the phone capture](https://yahyaalali.com/images/work/samurai-studio-visual/en-race-phone.webp)
+
+### Recorded search replay
+
+The replay shows the board and recorded moves after the search ends.
+
+![Comparing solver settings](https://yahyaalali.com/images/work/samurai-studio-visual/en-performance.webp)
+
+[View the phone capture](https://yahyaalali.com/images/work/samurai-studio-visual/en-performance-phone.webp)
+
+### Comparing solver settings
+
+Repeat the same puzzle at different worker counts. Compare median time, variation and successful runs. Adding more workers can take longer.
+
+### How the solver and performance lab work
 
 **Performance Analysis** repeats the same puzzle at selected worker counts. Compare elapsed-time medians, the interquartile range and successful trial counts. Native measurements and browser measurements include different runtime costs; browser timing includes setup and coordination. More workers can be slower, and finding the first solution does not prove uniqueness.
-![Recorded search playback](https://yahyaalali.com/images/work/samurai-studio-visual/en-race.webp)
 
-*Recorded search playback*
+## Technologies and contributions
 
-![A comparison of worker counts on the same puzzle](https://yahyaalali.com/images/work/samurai-studio-visual/en-performance.webp)
+### How the Studio works
 
-*A comparison of worker counts on the same puzzle*
+#### Flutter interface
 
+brings play, puzzle preparation and search results together in Arabic, English and Turkish.
 
-```mermaid
-flowchart LR
-  UI[Flutter interface] --> Bridge[Platform bridge]
-  Bridge --> Win[Windows CPython sidecar]
-  Bridge --> Droid[Android Chaquopy]
-  Bridge --> Web[Web Pyodide Workers]
-  Win --> Engine[Shared Python puzzle engine]
-  Droid --> Engine
-  Web --> Engine
-  Engine --> Results[Validation, generation, search and recorded results]
-```
+#### Python puzzle engine
 
-Windows talks to a local CPython sidecar. Android calls the embedded Python runtime through a Flutter platform channel. Web serves the runtime and workers with the application and uses browser storage. The client-side Python modules needed by Web are delivered to browsers.
+checks the rules, generates puzzles and records the digits tried and the backtracks.
 
-## Language, identity and verification
+#### Platform runtimes
 
-The globe switches English, Arabic and Turkish. Arabic uses right-to-left layout. The app uses Western digits 0–9 in all three languages and bundles Times New Roman Regular and Bold under the owner’s authorization. System file dialogs follow the device language.
+run Python locally through Chaquopy on Android and CPython on Windows. On the Web, Pyodide runs the engine in browser workers, and comparison times include worker setup and coordination.
 
-The **Overlap** icon depicts four ice-blue corner grids overlapping an amber centre on a midnight background. Its overlapping geometry represents shared Sudoku cells. The approved palette is Midnight `#092A38`, Ice `#81C7DC` and Amber `#FFD082`.
+The studio makes solving steps reviewable and compares strategies on the same puzzle. The release guide records engine tests, checks on Web, Android and Windows, and the limits of the measurements.
+
+- [Release checks and evidence](#language-identity-and-verification)
+- [Performance measurement method and limits](#how-the-solver-and-performance-lab-work)
+- Developed by [Yahya Ali Alali](https://yahyaalali.com/en/profile/)
+
+### Language, identity and verification
 
 The release evidence includes **172 passing engine tests**, a clean Flutter analysis, and scoped checks of the Windows portable executable, the production Android APK on a physical device and the deployed web app over HTTPS. The Android check covered the three languages, play, saves, JSON export, generation, a five-worker race, comparison and image review. The web check covered localized layout, save and restore, solving, replay and browser-worker comparison. The Windows and Android downloads were verified without signing into Drive.
 
@@ -95,6 +128,23 @@ In one Android Samurai comparison of 1 and 5 workers, with 10 repetitions per co
 | Windows Portable x64 ZIP | `4dad5e82da940f51cb18424935eef13443836a2458cd28eef2a0cbca6c82e56c` |
 | Android production ARM64 APK | `2608f82181a97cbaff9e6591487258d4c5ea030146f241ac137034178a7dc10c` |
 | Web release archive | `293adfd345013ec4d816147e7b9cfcefca0da55a72a707921e4c5ade90ab4bbd` |
+
+## Project links
+
+The studio requires no account or subscription. Sessions stay on the device or in the browser. Use export and import to move puzzles. The project guide covers platform requirements and access to the source.
+
+- [Visit Website](https://samurai-sudoku-studio.pages.dev/studio/)
+- [Get the App · Android](https://drive.usercontent.google.com/download?id=1JvGXecLo9f-Q-SdSTe-UMPcuSV28EmF4&export=download&confirm=t)
+- [Get the App · Windows](https://drive.usercontent.google.com/download?id=1WzlzjYQOFeXU4qd9bE0Rkdo1A98ljtwP&export=download&confirm=t)
+- [GitHub Docs](https://github.com/yaheaali92/samurai-sudoku-studio-docs/blob/main/docs/en/public-1.0.0.md)
+
+[Back to projects](https://yahyaalali.com/en/works/)
+
+| Platform | Requirements and release status |
+| --- | --- |
+| Web | Hosted on Cloudflare Pages Free. The Python engine runs on the device through Pyodide. |
+| Windows | Extract the complete ZIP to a writable folder and open `samurai_studio.exe`. Authenticode status is `NotSigned`. |
+| Android | ARM64, API 24 minimum. Production signature v2/v3. Tested on Samsung SM-G965F with Android 10. |
 
 ## Using the app and saving locally
 
