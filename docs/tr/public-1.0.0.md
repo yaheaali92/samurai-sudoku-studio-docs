@@ -10,6 +10,12 @@ Sudoku oynamak, bulmaca üretmek ve çözmek için bağımsız bir uygulama. Hı
 | Windows | [Taşınabilir x64 ZIP dosyasını indir](https://drive.google.com/file/d/1WzlzjYQOFeXU4qd9bE0Rkdo1A98ljtwP/view) | Arşivin tamamını yazılabilir bir klasöre açın ve `samurai_studio.exe` dosyasını çalıştırın. Authenticode durumu `NotSigned`. |
 | Android | [İmzalı ARM64 APK dosyasını indir](https://drive.google.com/file/d/1JvGXecLo9f-Q-SdSTe-UMPcuSV28EmF4/view) | ARM64, en az API 24. v2 ve v3 üretim imzası. Android 10 çalıştıran Samsung SM-G965F üzerinde denendi. |
 
+![Stüdyonun Türkçe ana ekranı](https://yahyaalali.com/images/work/samurai-studio-visual/tr-home.webp)
+
+*Stüdyonun Türkçe ana ekranı*
+
+Yayımlanan 1.0.0 Web uygulamasından ekran görüntüleri. Karşılaştırma görseli belirli bir bulmaca için yapılan tek bir ölçümü gösterir.
+
 ## Oyna, öğren ve üret
 
 Klasik Sudoku tek bir 9×9 ızgaradan oluşur. Boş hücrelere 1–9 arasındaki rakamları yazın. Her satırda, sütunda ve 3×3 kutuda her rakam bir kez yer alır. Samuray Sudoku beş 9×9 ızgaradan ve 369 ayrı hücreden oluşur. Köşe ızgaraları merkezle dört kutuda örtüşür. Ortak bir hücre tek bir değer taşır ve iki ızgaranın kurallarına uyar.
@@ -18,11 +24,23 @@ Hızlı oyun veya yeni bir bulmaca için **Sudoku oyna** bölümünü kullanın.
 
 **Kendi bulmacanı oluştur** bölümünde tahta türünü ve Kolay, Orta veya Zor seviyeyi seçin. Üretici, kurallara uygun dolu bir tahtadan başlayıp tek çözümün korunduğunu doğrulayarak verilenleri çıkarır. Kolay seviyede tek adaylı hücreler yeterlidir. Orta seviyede bir birimde yalnızca tek konuma sığan adaylar da gerekir. Zor seviyede bu iki kural çözümü tamamlamaya yetmez. Sonuçta ölçülen seviye gösterilir. Süre veya düğüm bütçesi dolarsa doğrulanmış tek çözümü olan, farklı seviyedeki bir bulmaca dönebilir. Aynı tohum, ayarlar ve üretici sürümüyle tamamlanan çalışmalar yeniden üretilebilir.
 
+![Oyun tahtası ve çakışma uyarıları](https://yahyaalali.com/images/work/samurai-studio-visual/tr-play.webp)
+
+*Oyun tahtası ve çakışma uyarıları*
+
+![Yeni bulmaca üretme seçenekleri](https://yahyaalali.com/images/work/samurai-studio-visual/tr-create.webp)
+
+*Yeni bulmaca üretme seçenekleri*
+
 ## Bulmaca aç, kaydet ve dışa aktar
 
 **Bulmaca hazırla** bölümünde rakamları yazabilir, kopyalanmış tahtayı yapıştırabilir, örnek açabilir veya TXT, CSV, JSON, görüntü ya da PDF sayfası içe aktarabilirsiniz. Dosya seçicinin seçenekleri platforma göre değişir. Tam ekran görüntüsünde tahta algılanmazsa sınırlarını seçip yeniden okutun. Samuray için beş ızgarayı da kapsayın. Algılanan rakamları inceleyip belirsiz hücreleri düzeltin ve ardından tahtayı onaylayın. OCR bazı rakamları atlayabilir veya elle düzeltme gerektirebilir.
 
 Oturumlar cihazda veya tarayıcının site depolamasında kalır. **Kayıtlı bulmacalar** bölümünden yeniden açılabilir. Görünüme bağlı olarak TXT, CSV, JSON, görüntü, PDF ve kayıtlı arama verisi dışa aktarılabilir. Windows taşınabilir sürümü verilerini açılan klasörde tutar. Site verilerini temizlemek tarayıcıdaki kayıtları kaldırır.
+
+![Mevcut bir bulmacayı girme yolları](https://yahyaalali.com/images/work/samurai-studio-visual/tr-prepare.webp)
+
+*Mevcut bir bulmacayı girme yolları*
 
 ## Çözücü, iş parçacığı yarışı ve performans
 
@@ -37,6 +55,14 @@ Her yerel iş parçacığı, bulmacanın tamamının ayrı bir kopyasını farkl
 **Arama yarışı**, kaydedilen atamaları ve geri dönüşleri oynatır. Duraklatabilir, adım ilerletebilir ve oynatma hızını değiştirebilirsiniz. İstenen, başlatılan ve arama yaptığı gözlenen çalışanlar ayrı gösterilir. Kazanan, kayda alınan çalışmaya aittir. Windows ve Android yerel Python iş parçacıklarını kullanır. Web Workers, yerel kayıt saatiyle eşzamanlı olmayan yalıtılmış Python ortamları çalıştırır.
 
 **Performans Analizi** aynı bulmacayı seçilen çalışan sayılarıyla tekrar çözer. Geçen sürenin ortancasını, çeyrekler arası aralığı ve başarılı ölçüm sayısını gösterir. Tarayıcı süreleri başlatma ve koordinasyonu içerir. Daha fazla çalışan daha yavaş olabilir. İlk çözümün bulunması tek çözüm kanıtı değildir.
+![Kaydedilmiş arama adımlarının yeniden oynatılması](https://yahyaalali.com/images/work/samurai-studio-visual/tr-race.webp)
+
+*Kaydedilmiş arama adımlarının yeniden oynatılması*
+
+![Aynı bulmaca için tarayıcı işçisi sayılarının karşılaştırılması](https://yahyaalali.com/images/work/samurai-studio-visual/tr-performance.webp)
+
+*Aynı bulmaca için tarayıcı işçisi sayılarının karşılaştırılması*
+
 
 ```mermaid
 flowchart LR

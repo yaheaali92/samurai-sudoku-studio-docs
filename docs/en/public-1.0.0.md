@@ -10,6 +10,12 @@ Samurai Sudoku Studio is an independent app for playing, creating and solving Su
 | Windows | [Download the portable x64 ZIP](https://drive.google.com/file/d/1WzlzjYQOFeXU4qd9bE0Rkdo1A98ljtwP/view) | Extract the complete ZIP to a writable folder and open `samurai_studio.exe`. Authenticode status is `NotSigned`. |
 | Android | [Download the signed ARM64 APK](https://drive.google.com/file/d/1JvGXecLo9f-Q-SdSTe-UMPcuSV28EmF4/view) | ARM64, API 24 minimum. Production signature v2/v3. Tested on Samsung SM-G965F with Android 10. |
 
+![Studio home in English](https://yahyaalali.com/images/work/samurai-studio-visual/en-home.webp)
+
+*Studio home in English*
+
+Screens from the published 1.0.0 Web app. The comparison screenshot records one run on a specific puzzle.
+
 ## Play, learn and create
 
 Classic Sudoku uses one 9×9 grid. Fill its empty cells with digits 1–9 without repeating a digit in any row, column or 3×3 box. Samurai uses five 9×9 grids and 369 distinct cells. The centre grid overlaps the four corner grids across four boxes. Each shared cell has one value and must satisfy both grids.
@@ -18,11 +24,23 @@ Use **Play Sudoku** for a quick game or a generated challenge. The interactive l
 
 Use **Create your own puzzle** to choose a board and Easy, Medium or Hard. The generator constructs a complete legal board and removes givens while checking that exactly one solution remains. Easy can be solved with naked singles, Medium also requires hidden singles, and Hard stalls under those two rules. The app reports the measured difficulty. A bounded run can retain a previously proven unique puzzle even when it does not reach the requested difficulty. An optional seed helps reproduce results with the same settings and generator version when the run completes within budget.
 
+![Play board and conflict hints](https://yahyaalali.com/images/work/samurai-studio-visual/en-play.webp)
+
+*Play board and conflict hints*
+
+![New puzzle generation options](https://yahyaalali.com/images/work/samurai-studio-visual/en-create.webp)
+
+*New puzzle generation options*
+
 ## Bring your own puzzles
 
 Use **Prepare a puzzle** to enter digits, paste a board, open a ready-made example or import TXT, CSV, JSON, an image or a page from a PDF. File-picker options depend on the platform. If a full-window screenshot is not detected automatically, select the board area and read the grid again. Include all five grids for Samurai. Review the extracted digits, correct uncertain cells and apply the board after checking it. OCR can miss digits or need manual correction even when the board is detected.
 
 Saved sessions stay on the device or in the browser’s site storage. Reopen a session from **Saved puzzles**. Export options depend on the view. Puzzle data can be shared as TXT, CSV or JSON, and the app also supports image/PDF output and recorded search data where offered. A portable Windows installation keeps its working data in the extracted folder. Clearing website data removes the browser’s local saves.
+
+![Ways to enter an existing puzzle](https://yahyaalali.com/images/work/samurai-studio-visual/en-prepare.webp)
+
+*Ways to enter an existing puzzle*
 
 ## How the solver and performance lab work
 
@@ -37,6 +55,14 @@ Native workers search independent copies of the full puzzle from different start
 **Search thread race** replays recorded assignments and backtracks. Pause, step through events or change playback speed. The display distinguishes workers requested, started and observed doing search work. A recorded winner describes that run. Windows and Android use Python threads; Web Workers run isolated Python environments and do not share the native replay clock.
 
 **Performance Analysis** repeats the same puzzle at selected worker counts. Compare elapsed-time medians, the interquartile range and successful trial counts. Native measurements and browser measurements include different runtime costs; browser timing includes setup and coordination. More workers can be slower, and finding the first solution does not prove uniqueness.
+![Recorded search playback](https://yahyaalali.com/images/work/samurai-studio-visual/en-race.webp)
+
+*Recorded search playback*
+
+![A comparison of worker counts on the same puzzle](https://yahyaalali.com/images/work/samurai-studio-visual/en-performance.webp)
+
+*A comparison of worker counts on the same puzzle*
+
 
 ```mermaid
 flowchart LR
